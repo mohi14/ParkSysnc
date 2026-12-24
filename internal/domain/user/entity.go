@@ -14,11 +14,11 @@ type User struct {
 	gorm.Model
 	Name     string `json:"name" gorm:"type:varchar(100);not null" validate:"required"`
 	Email    string `json:"email" gorm:"type:varchar(100);unique;not null" validate:"required,email"`
-	Password string `json:"password" gorm:"type:varchar(100);not null" validate:"required"`
-	Role     string `json:"role" gorm:"type:varchar(100);not null" validate:"required,oneof=driver admin"`
+	Password string `json:"-" gorm:"type:varchar(100);not null" validate:"required"`
+	Role     string `json:"role" gorm:"type:varchar(100);not null;default:driver" validate:"required,oneof=driver admin"`
 }
 
-func (u *User) hashPassword() error {
+func (u *User) HashPassword() error {
 	hash, err := bcrypt.GenerateFromPassword([]byte(u.Password), bcrypt.DefaultCost)
 	if err != nil {
 		return err
